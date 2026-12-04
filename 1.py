@@ -141,6 +141,34 @@ class Matriz:
             if not(1 <=fila <= self.filas):
                 raise ValueError("Fila fuera de rango")        
         
+    @classmethod
+    def lista_a_matriz(cls, lista):
+        if not isinstance(lista, list):
+            raise TypeError("Se esperaba una lista bidimensional")
+        if len(lista) == 0:
+            raise ValueError("La lista no puede estar vacía")
+        if not isinstance(lista[0], list):
+            raise TypeError("Se esperaba una lista bidimensional")
+        if len(lista[0]) == 0:
+            raise ValueError("Las filas no pueden estar vacías")
+
+        filas = len(lista)
+        columnas = len(lista[0])
+        resultado = [[0 for _ in range(columnas)] for _ in range(filas)]
+
+        for i, fila in enumerate(lista):
+            if not isinstance(fila, list):
+                raise TypeError("Se esperaba una lista bidimensional")
+            if len(fila) != columnas:
+                raise ValueError("Todas las filas deben tener el mismo número de columnas")
+            for j, elemento in enumerate(fila):
+                cls._validar_valor_numerico(elemento)
+                resultado[i][j] = elemento
+
+        instancia = cls(filas, columnas)
+        instancia.matriz = resultado
+        return instancia
+    
     def __str__(self):
             return "\n".join([" ".join(map(str, fila)) for fila in self.matriz]) + "\n"
 
@@ -187,32 +215,23 @@ class Matriz:
                     return False
         return True
 
-m1 = Matriz(4,4)
-m2 = Matriz(4,5)
-m1[1, 2] = 5
+clist =  [[1,-1,2],
+          [3,2,4],
+          [0,1,-2]]
 
-suma = m1 + m1
-escalar = m1*2
-escalar2 = 3*m1
-multiples = escalar * escalar2
-mul = m1*escalar2
+cinvlist = [[1,0,1],
+            [-(3/4), 1/4,-(1/4)],
+            [-(3/8),1/8,-(5/8)]]
 
-print(suma)
-print(escalar)
-print(escalar2)
-print(multiples)
-print(m1 == m2)
-print(m2)
-print(mul.transponer())
-print(mul)
-mul.intercambiar_filas(3,1)
+c = Matriz.lista_a_matriz(clist)
+c1 = Matriz.lista_a_matriz(cinvlist)
+
+
+print(c)
+print(c1)
+
+mul = c1*c 
+
 print(mul)
 
-mul.intercambiar_filas(3,4)
-print(mul)
 
-mul.multiplicar_fila_por_escalar(3, 4)
-print(mul)
-            
-mul.sumar_multiplo_de_fila(1,2,4)
-print(mul)
